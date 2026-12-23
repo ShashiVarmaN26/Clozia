@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useCloziaStore } from './hooks/useCloziaStore';
+import AuthGate, { useCloziaAuth } from './components/AuthGate';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import TodayTab from './components/TodayTab';
@@ -17,7 +18,8 @@ import SharedClosetPreviewModal from './components/SharedClosetPreviewModal';
 import TripPlannerModal from './components/TripPlannerModal';
 import CreatorClosetModal from './components/CreatorClosetModal';
 
-export default function App() {
+function AppContent() {
+  const { user, guest, signOut } = useCloziaAuth();
   const { state, toast, showToast, actions } = useCloziaStore();
 
   const [activeTab, setActiveTab] = useState('today');
@@ -127,6 +129,8 @@ export default function App() {
   return (
     <div className="min-h-screen bg-editorial-paper text-[#231F1D] flex flex-col">
       <Header
+        onSignOut={signOut}
+        accountLabel={user?.email || (guest ? 'Guest' : '')}
         bagCount={bagCount}
         onOpenBag={() => setBagOpen(true)}
         onOpenShare={() => setShareOpen(true)}
@@ -357,3 +361,6 @@ export default function App() {
     </div>
   );
 }
+
+
+export default function App() { return <AuthGate><AppContent /></AuthGate>; }
