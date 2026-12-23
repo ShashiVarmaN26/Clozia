@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-cream: #FBF9F5;
+  --color-cream-dark: #F3EFE8;
+  --color-card: #FFFFFF;
+  --color-border-soft: #EAE6DF;
+  --color-border-mid: #DCD6CC;
+  --color-espresso: #231F1D;
+  --color-espresso-soft: #3A332F;
+  --color-muted: #78716A;
+  --color-muted-light: #9E968D;
+  --color-accent-red: #C83E37;
+  --color-accent-sage: #5E6E58;
+  --color-accent-gold: #A98652;
+  --color-studio: #F5F1EA;
+}
+
+@layer base {
+  html {
+    background-color: #FBF9F5;
+    color: #231F1D;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FBF9F5;
+    color: #231F1D;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  button, a, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCD6CC;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B9B1A5;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle luxury animations */
+@keyframes cloziaFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloziaSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cloziaSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: cloziaFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: cloziaSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-slide-left {
+  animation: cloziaSlideLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Subtle paper texture grain for editorial depth */
+.bg-editorial-paper {
+  background-color: #FBF9F5;
+  background-image: radial-gradient(rgba(35, 31, 29, 0.025) 0.5px, transparent 0.5px);
+  background-size: 16px 16px;
+}
+
+.studio-frame {
+  background-color: #F5F1EA;
+}
+
+.glass-cream {
+  background: rgba(251, 249, 245, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}

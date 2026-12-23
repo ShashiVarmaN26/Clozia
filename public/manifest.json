@@ -1,0 +1,26 @@
+{
+  "name": "CLOZIA — Smart Wardrobe & Style OS",
+  "short_name": "CLOZIA",
+  "description": "Your quiet-luxury digital wardrobe, daily outfit curator, community style journal, smart shop scanner, AI stylist, and offline packing planner.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FBF9F5",
+  "theme_color": "#FBF9F5",
+  "categories": ["lifestyle", "shopping", "fashion"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
