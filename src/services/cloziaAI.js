@@ -14,6 +14,7 @@
 import { areColorsHarmonious, getAllSubSegmentsFlat, itemMatchesPreference } from '../data/categories.js';
 import { INITIAL_TREND_SIGNALS, getColorHex } from '../data/trends2026.js';
 import { ACTIVITY_TAGS, buildSmartTripPlan } from './tripPlanner.js';
+import { supabase } from '../lib/supabase';
 
 export const GEMINI_KEY_STORAGE = 'clozia_gemini_key';
 
@@ -426,33 +427,23 @@ function buildLiveStateSnapshot(state) {
   };
 }
 
-export async function callGeminiAdapter({ prompt, state, apiKey }) {
-  const key = (apiKey || getGeminiKey() || import.meta.env?.VITE_GEMINI_API_KEY || '').trim();
-  if (!key) return null;
+export async function callGeminiAdapter({ prompt, state }) {
+  // Live AI runs only through the authenticated server endpoint. The Gemini
+  // secret never enters browser storage, source maps, or client requests.
+  if (!supabase) return null;
   try {
+    const { data } = await supabase.auth.getSession();
+    const token = data?.session?.access_token;
+    if (!token) return null;
     const snapshot = buildLiveStateSnapshot(state);
-    const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(key)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [
-            {
-              role: 'user',
-              parts: [
-                {
-                  text: `You are CLOZIA AI, a warm, concise editorial luxury personal stylist based in Bengaluru. Answer the user's question directly using exact counts and garment names from their live wardrobe JSON below. Keep replies crisp (2-5 sentences), use **bold** for counts and item names.\n\nLIVE_WARDROBE_JSON:\n${JSON.stringify(snapshot)}\n\nUSER_QUESTION: ${prompt}`,
-                },
-              ],
-            },
-          ],
-        }),
-      }
-    );
-    if (!res.ok) return null;
-    const data = await res.json();
-    return data?.candidates?.[0]?.content?.parts?.[0]?.text || null;
+    const response = await fetch('/api/ai', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ prompt: String(prompt || '').slice(0, 1200), snapshot }),
+    });
+    if (!response.ok) return null;
+    const result = await response.json();
+    return typeof result.text === 'string' ? result.text : null;
   } catch {
     return null;
   }

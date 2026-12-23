@@ -1,6 +1,6 @@
-import { Share2, ShoppingBag } from 'lucide-react';
+import { Share2, ShoppingBag, LogOut } from 'lucide-react';
 
-export default function Header({ bagCount, onOpenBag, onOpenShare, wardrobePreference }) {
+export default function Header({ bagCount, onOpenBag, onOpenShare, wardrobePreference, onSignOut, accountLabel }) {
   const prefBadge =
     wardrobePreference === 'men'
       ? 'Men'
@@ -27,6 +27,7 @@ export default function Header({ bagCount, onOpenBag, onOpenShare, wardrobePrefe
         </div>
 
         <div className="flex items-center gap-2">
+          {onSignOut && <button type="button" onClick={onSignOut} title="Sign out" aria-label="Sign out" className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-[11px] text-[#6F675E] hover:bg-[#F3EFE8] cursor-pointer"><LogOut className="w-3.5 h-3.5"/><span className="hidden sm:inline">{accountLabel || 'Sign out'}</span></button>}
           <button
             type="button"
             onClick={onOpenShare}

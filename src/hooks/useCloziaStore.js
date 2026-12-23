@@ -14,8 +14,10 @@ import {
   updateAiMemory,
 } from '../services/cloziaAI';
 import { deletePhoto, isStoredMediaUri } from '../services/storageService';
+import { useCloziaAuth } from '../components/AuthGate';
 
 const STORAGE_KEY = 'clozia_app_state_v1';
+const getScopedStorageKey = (user) => user?.id ? `${STORAGE_KEY}:user:${user.id}` : `${STORAGE_KEY}:guest`;
 
 export const DEFAULT_SHARE_SETTINGS = {
   scope: 'all', // 'all' | 'clean'
@@ -70,9 +72,9 @@ function hydrateTrip(trip) {
   };
 }
 
-const getInitialState = () => {
+const getInitialState = (storageKey) => {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey);
     if (!raw) throw new Error('empty');
     const parsed = JSON.parse(raw);
     const rawCloset =
@@ -115,16 +117,18 @@ const getInitialState = () => {
 };
 
 export function useCloziaStore() {
-  const [state, setState] = useState(getInitialState);
+  const { user } = useCloziaAuth();
+  const storageKey = getScopedStorageKey(user);
+  const [state, setState] = useState(() => getInitialState(storageKey));
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(storageKey, JSON.stringify(state));
     } catch {
       // Ignore quota exceeded gracefully
     }
-  }, [state]);
+  }, [state, storageKey]);
 
   const showToast = useCallback((message, tone = 'dark') => {
     setToast({ message, tone, id: Date.now() });
